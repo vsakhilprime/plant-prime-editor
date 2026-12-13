@@ -20,6 +20,11 @@ import sys, warnings
 import numpy as np, pandas as pd
 from scipy import stats, optimize
 import matplotlib; matplotlib.use('Agg')
+# A fixed salt makes SVG element ids a deterministic function of the figure's
+# content. Without it matplotlib derives them from a per-process salt, so two
+# runs over identical inputs produce SVGs that differ in every clip-path id and
+# the file reads as modified in git after any verification run.
+matplotlib.rcParams['svg.hashsalt'] = 'fit_tm_optimum.py'
 matplotlib.rcParams.update({'svg.fonttype':'none','font.family':'Arial, Helvetica, sans-serif',
  'font.size':8,'axes.labelsize':8.5,'axes.titlesize':9.5,'xtick.labelsize':8,'ytick.labelsize':8,
  'legend.fontsize':7.5,'axes.linewidth':.8,'axes.spines.top':False,'axes.spines.right':False})
@@ -234,7 +239,7 @@ ax.text(.03,.96,f'NN = {a:.1f} + {b:.2f}·Wallace\nr = {r_:.2f}\ndashed = identi
         transform=ax.transAxes,va='top',fontsize=7.4)
 ax.set_xlabel('Wallace Tm (°C)'); ax.set_ylabel('Nearest-neighbour Tm (°C)')
 ax.set_title('C   The two scales are not interchangeable',loc='left',fontweight='bold')
-fig.savefig(_OUT_SVG,format='svg',bbox_inches='tight')
+fig.savefig(_OUT_SVG,format='svg',bbox_inches='tight', metadata={'Date': None})
 print('  wrote Figure_TmRecalibration.svg')
 
 df.to_csv(_os.path.join(_DATA,'tm_table_normalised.csv'),index=False)

@@ -169,7 +169,7 @@ def panel_D(slide, x0, y0, w, h, feats):
         text(slide, cx + 0.38, ly, wlab, 0.19, lab, size=7.8, colour=INK)
         cx += 0.38 + wlab + 0.26
     text(slide, cx, ly, x0 + w - cx, 0.19,
-         'Feature set assessed 14 August 2026 on the versions in Table 1.',
+         'Feature set assessed 14 August 2026 on the versions in Table S15.',
          size=7.6, italic=True, colour=MUTED)
 
 

@@ -1,0 +1,224 @@
+{
+  "measured": "2026-12-13T16:04:18.521Z",
+  "tool_bytes": 2386332,
+  "reps": 5,
+  "heap_cap_mb": 64,
+  "chromium": "157.0.8103.78",
+  "node": "v22.23.5",
+  "platform": "linux/x64",
+  "load": {
+    "dom_content_loaded_ms": {
+      "median": 338.9,
+      "iqr": [
+        335.6,
+        357.2
+      ]
+    },
+    "load_event_ms": {
+      "median": 343.9,
+      "iqr": [
+        342.8,
+        376.2
+      ]
+    }
+  },
+  "memory": {
+    "idle_heap_used_mb": 1,
+    "idle_heap_total_mb": 1.5,
+    "blank_page_renderer_rss_mb": 80.4,
+    "idle_renderer_rss_mb": 158.2,
+    "tool_footprint_over_blank_mb": 77.9,
+    "after_design_heap_used_mb": 1.9,
+    "after_design_gc_heap_used_mb": 1.6,
+    "design_retained_mb": 0.7,
+    "after_design_renderer_rss_mb": 161.8,
+    "v8_heap_limit_mb": 160,
+    "dom_nodes": 5623,
+    "documents": 8,
+    "listeners": 199,
+    "design_sizes": {
+      "spacers": 20,
+      "pbs": 6,
+      "rt": 6,
+      "nick": 3,
+      "primers": 19
+    },
+    "after_everything_gc_heap_used_mb": 2.4,
+    "after_everything_renderer_rss_mb": 178
+  },
+  "module_ms": {
+    "m2_findSpacers": 3.55,
+    "m2_genPBS": 0.098,
+    "m2_genRT": 0.423,
+    "m2_genNickSgRNA": 0.088,
+    "m3_runPrimerDesign": 2.369,
+    "export_collectAllResults": 0.007,
+    "export_xlsx_workbook": 1.306,
+    "m2_complete_design": 4.159
+  },
+  "module1_alignment": {
+    "identical": [
+      {
+        "nt": 600,
+        "ms": 0.3,
+        "variants": 0,
+        "error": null
+      },
+      {
+        "nt": 1200,
+        "ms": 0.2,
+        "variants": 0,
+        "error": null
+      },
+      {
+        "nt": 2400,
+        "ms": 0.5,
+        "variants": 0,
+        "error": null
+      },
+      {
+        "nt": 4800,
+        "ms": 0.5,
+        "variants": 0,
+        "error": null
+      }
+    ],
+    "1% substitutions": [
+      {
+        "nt": 600,
+        "ms": 0.2,
+        "variants": 3,
+        "error": null
+      },
+      {
+        "nt": 1200,
+        "ms": 0.2,
+        "variants": 10,
+        "error": null
+      },
+      {
+        "nt": 2400,
+        "ms": 0.5,
+        "variants": 21,
+        "error": null
+      },
+      {
+        "nt": 4800,
+        "ms": 0.6,
+        "variants": 33,
+        "error": null
+      }
+    ],
+    "10% substitutions": [
+      {
+        "nt": 600,
+        "ms": 8.3,
+        "variants": 39,
+        "error": null
+      },
+      {
+        "nt": 1200,
+        "ms": 13.2,
+        "variants": 82,
+        "error": null
+      },
+      {
+        "nt": 2400,
+        "ms": 22.7,
+        "variants": 153,
+        "error": null
+      },
+      {
+        "nt": 4800,
+        "ms": 39.9,
+        "variants": 320,
+        "error": null
+      }
+    ],
+    "30% substitutions": [
+      {
+        "nt": 600,
+        "ms": 5.1,
+        "variants": 100,
+        "error": null
+      },
+      {
+        "nt": 1200,
+        "ms": 11.6,
+        "variants": 200,
+        "error": null
+      },
+      {
+        "nt": 2400,
+        "ms": 21.5,
+        "variants": 396,
+        "error": null
+      },
+      {
+        "nt": 4800,
+        "ms": 42.8,
+        "variants": 831,
+        "error": null
+      }
+    ],
+    "30 nt deletion": [
+      {
+        "nt": 600,
+        "ms": 5.3,
+        "variants": 1,
+        "error": null
+      },
+      {
+        "nt": 1200,
+        "ms": 8.9,
+        "variants": 1,
+        "error": null
+      },
+      {
+        "nt": 2400,
+        "ms": 18.6,
+        "variants": 1,
+        "error": null
+      },
+      {
+        "nt": 4800,
+        "ms": 36.9,
+        "variants": 1,
+        "error": null
+      }
+    ],
+    "unrelated (no anchors)": [
+      {
+        "nt": 600,
+        "ms": 8.5,
+        "variants": 206,
+        "error": null
+      },
+      {
+        "nt": 1200,
+        "ms": 21.2,
+        "variants": 444,
+        "error": null
+      },
+      {
+        "nt": 2400,
+        "ms": 29.8,
+        "variants": 849,
+        "error": null
+      },
+      {
+        "nt": 4800,
+        "ms": 62.8,
+        "variants": 1701,
+        "error": null
+      }
+    ]
+  },
+  "module1_worst_case": {
+    "case": "unrelated (no anchors)",
+    "nt": 4800,
+    "ms": 62.8
+  },
+  "completed": true,
+  "pyodide": null
+}

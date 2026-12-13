@@ -11,7 +11,7 @@ invisible to the other checkers because none of them looks at the archive as a w
   * README.md said, in bold, that the figures were "deliberately not redistributed here" and
     that the assembled deck "is not shipped either", while eight per-figure .pptx files sat in
     the root and the deck sat in docs/
-  * six checkers the README and Supplementary Table S13 advertise as runnable read the
+  * six checkers the README and Supplementary Table S16 advertise as runnable read the
     submitted Word and Excel documents, which the deposit does not contain — five raised a
     traceback and one printed "FAIL  3 disagree", a missing file reported as a wrong deposit
   * those six defaulted to an absolute path inside one author's home directory
@@ -26,6 +26,7 @@ Exit status 1 if anything disagrees. It needs nothing beyond the deposit.
 """
 import ast
 import json
+import csv
 import os
 import re
 import subprocess
@@ -44,8 +45,11 @@ README = open(os.path.join(ROOT, 'README.md'), encoding='utf8').read()
 
 # ── 1. every file the README names exists ───────────────────────────────────
 named = set()
-for m in re.finditer(r'`((?:analysis|tests|data|docs|DataS1)/[A-Za-z0-9_./*-]+|'
-                     r'[A-Za-z0-9_.-]+\.(?:py|js|md|html|json|csv|cff|pptx|xlsx|svg))`', README):
+# 'tutorial' and the mp4 extension are here so the screencast the application links to
+# cannot be left out of the archive silently: the page looks for it at a fixed relative
+# path, so an archive with the HTML and without the video is a broken pair, not a smaller one.
+for m in re.finditer(r'`((?:analysis|tests|data|docs|tutorial|DataS1)/[A-Za-z0-9_./*-]+|'
+                     r'[A-Za-z0-9_.-]+\.(?:py|js|md|html|json|csv|cff|pptx|xlsx|svg|mp4))`', README):
     tok = m.group(1)
     if '*' in tok or tok.endswith('/'):
         continue
@@ -290,7 +294,7 @@ ck('the README states that the figures are not redistributed', claims_absent,
 # suite against this archive meets a traceback for a file the archive is not meant to hold.
 DECK_READERS = ['check_figure2_panelD.py', 'check_figure_overlaps.py',
                 'build_editable_figures.py', 'build_figure7_blocks.py',
-                'build_figure6_editable.py', 'place_figureS3_slide.py']
+                'build_figure6_editable.py', 'place_figureS8_slide.py']
 present = [f for f in DECK_READERS if os.path.exists(os.path.join(HERE, f))]
 rough = []
 for f in present:
@@ -381,6 +385,36 @@ for dirpath, dirnames, filenames in os.walk(ROOT):
 ck('no file in the archive names a script the archive does not contain', not dead,
    'checked every text file' if not dead else
    '; '.join('%s (in %s)' % (k, ', '.join(sorted(v))) for k, v in sorted(dead.items())))
+
+
+# ── the canonical benchmark must not have been reverted ─────────────────────
+# data/benchmark_scored.csv is, for the moment, a primary CORRECTED artefact rather than
+# a derived one: the two files analysis/merge_benchmark.py reads are pre-correction and
+# nothing in this deposit regenerates them. Running that merge reverts the minus-strand
+# edit-encoding repair -- it did on 25 November 2026, losing three provenance columns,
+# changing 54 RT templates at the edited base and taking the ranked count from 136 to
+# 135, while exiting 0. These two checks catch that state; the merge itself now refuses.
+_bench = os.path.join(ROOT, 'data', 'benchmark_scored.csv')
+if os.path.exists(_bench):
+    with open(_bench, newline='', encoding='utf-8-sig') as _fh:
+        _hdr = next(csv.reader(_fh), [])
+    _need = ['edit_from_top', 'edit_to_top', 'edit_strand_note']
+    _missing = [c for c in _need if c not in _hdr]
+    ck('the benchmark keeps its edit-encoding repair columns', not _missing,
+       'all three present' if not _missing else
+       'MISSING %s -- the canonical set looks reverted' % ', '.join(_missing))
+else:
+    ck('the benchmark keeps its edit-encoding repair columns', False, 'file absent')
+
+_merge = os.path.join(ROOT, 'analysis', 'merge_benchmark.py')
+if os.path.exists(_merge):
+    _msrc = open(_merge, encoding='utf8').read()
+    ck('merge_benchmark.py refuses to overwrite a set it cannot reproduce',
+       '_compare_with_existing' in _msrc and 'REFUSING TO OVERWRITE' in _msrc,
+       'guard present' if '_compare_with_existing' in _msrc else
+       'NO GUARD -- running the merge would silently revert the benchmark')
+else:
+    ck('merge_benchmark.py refuses to overwrite a set it cannot reproduce', False, 'absent')
 
 
 # ── report ──────────────────────────────────────────────────────────────────

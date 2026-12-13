@@ -468,7 +468,7 @@ def panel_D(slide, x0, y0, w, h, feats):
         line=TOOL_COLOUR['Plant Prime Editor'], lw=1.2)
     text(slide, x0 + 1.88, ly, 2.6, 0.18, 'delegated to an external tool', size=7.6, colour=INK)
     text(slide, x0 + 4.60, ly, w - 4.7, 0.18,
-         'Feature set assessed 14 August 2026 on the versions in Table 1.',
+         'Feature set assessed 14 August 2026 on the versions in Table S15.',
          size=7.4, italic=True, colour=MUTED)
 
 

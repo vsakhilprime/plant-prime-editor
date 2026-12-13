@@ -201,7 +201,7 @@ def build(prs, rows):
          'target’s own maximum, as in the Figure 6B legend; on raw pooled efficiency the '
          'correlation is +0.11, P = 0.60. The shaded band in A marks the 8–11 nt window '
          'derived in this work, and the dashed line in B is a least-squares fit. '
-         'Source: data/pridict_vs_measured.json, the table printed as Supplementary Table S10.',
+         'Source: data/pridict_vs_measured.json, the table printed as Supplementary Table S14.',
          size=7.6, colour=MUTED)
     return s
 

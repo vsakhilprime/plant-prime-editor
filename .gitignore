@@ -25,3 +25,17 @@ data/Figure7_FeatureMatrix.svg
 data/Figure5D_FeatureMatrix.svg
 data/Figure2A_panel.pdf
 data/Figure2A_panel.png
+
+# Workbooks the scripts write when they run. Named individually rather than as *.xlsx,
+# because a blanket rule would also hide a spreadsheet that genuinely belongs in the
+# deposit and give no sign it had done so.
+data/Supplementary_tables_new.xlsx
+data/Table_S12_heldout.xlsx
+analysis/_export_check.xlsx
+MASTER_RESULTS.xlsx
+PlantPrimeEditor_gene_sources.xlsx
+
+# Working notes, drafts, audits and figure decks sent during the revision. They live in
+# this folder for convenience and are not deposit content: a single git add -A would
+# otherwise publish about 39 MB of them.
+Claude outputs/

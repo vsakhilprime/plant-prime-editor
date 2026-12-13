@@ -1,0 +1,175 @@
+Held-out test of the PBS melting-temperature band
+  build under test        : 98b8c5c6
+  rice band (nearest-neighbour): optimal [14, 20], acceptable [10, 24] degrees C
+  dicot species are scored with the rice band, because no dicot band exists;
+  that provisional assignment is itself one of the things under test.
+
+REPORTED TEMPERATURE vs THE TEMPERATURE OF THE SEQUENCE
+
+    designs whose recomputed Wallace equals the published value : 4 of 16
+    designs where it does not                                   : 12 of 16
+      SlBMP21_30       published 30 C, sequence computes 38 C   (mismatched PBS; reported duplex Wallace Tm 30)
+      SlBMP21_32       published 32 C, sequence computes 40 C   (mismatched PBS; reported duplex Wallace Tm 32)
+      SlBMP21_22       published 22 C, sequence computes 28 C   (mismatched PBS; reported duplex Wallace Tm 22)
+      SlBMP21_24       published 24 C, sequence computes 32 C   (mismatched PBS; reported duplex Wallace Tm 24)
+    The published values describe mismatched PBS:target duplexes. This tool
+    designs perfectly matched primer-binding sites and its thermodynamics
+    assume a perfect duplex, so for a mismatched variant it OVERSTATES
+    stability. Only the perfectly matched designs are sequences the tool
+    could itself have proposed; the rest are scored for completeness and
+    the table below marks them in its notes.
+
+    NOTE. One design in this set is a PERFECTLY MATCHED primer-binding site
+    whose published 30 C is therefore the temperature of the sequence itself:
+      N-PE3max-Tm30 at GmWD40 -- PBS CCCAGCCC, Wallace 30 C, nearest-neighbour 16.1 C
+    That is exactly the design this tool would endorse, reached by shortening
+    the PBS rather than by mismatching it, and it edited WORSE than the
+    13 nt design it replaced. It is the cleanest single test in this set.
+
+SEQUENCE DERIVATION CHECK (rice: PBS is inferred, not tabulated)
+
+    peACC1   extension reproduced YES   PBS anneals to the primer 3' end YES   lengths match the paper YES
+    peACC2   extension reproduced YES   PBS anneals to the primer 3' end YES   lengths match the paper YES
+    peACC3   extension reproduced YES   PBS anneals to the primer 3' end YES   lengths match the paper YES
+    peACC4   extension reproduced YES   PBS anneals to the primer 3' end YES   lengths match the paper YES
+    All four reproduce the published "RT template + PBS" string exactly, and
+    every inferred PBS is a prefix of the reverse complement of the nicked
+    strand's 3' end, as a primer-binding site must be.
+
+==============================================================================
+Xu2020  Oryza sativa / OsACC1   (precise edits among hygromycin-selected T0 lines)
+  source: Xu R et al. 2020 Plant Commun 1:100043, Table 1 and Supplemental Table 4
+
+    design           PBS                nt  Wallace NN(tool)   efficiency  tool says  
+    peACC1           CAGTTAGCGAGGA      13       40     32.2       14.580  REJECTED   
+    peACC2           CAGTTAGCGA         10       30     17.9        3.130  OPTIMAL    
+    peACC3           CAGTTAGCGAGGA      13       40     32.2        1.040  REJECTED   
+    peACC4           CAGTTAGCGAGGATG    15       46     36.6        0.000  REJECTED   
+
+    band prefers      : peACC2  (17.9 C, OPTIMAL)  efficiency 3.130
+    best measured     : peACC1  (32.2 C, REJECTED)  efficiency 14.580
+    band picked best  : NO
+                        the band's pick is 4.66x worse
+    within-locus rank correlation, efficiency vs NN Tm       rho = -0.63  P = 0.368
+    within-locus rank correlation, efficiency vs |Wallace-30| rho = -0.63  P = 0.368
+      (if the rule transferred, the second would be NEGATIVE: designs nearer 30 C editing better)
+    efficiency spread : 0.000 to 14.580  (includes zero)
+
+==============================================================================
+Vu2022  Solanum lycopersicum / SlBMP21   (targeted deep sequencing of transformed explants)
+  source: Vu TV et al. 2022 BioDesign Res 2022:0001, Supplemental Table 5
+
+    design           PBS                nt  Wallace NN(tool)   efficiency  tool says  
+    SlBMP21_38       AGAACGTTGAAGG      13       38     30.1        0.026  REJECTED   
+    SlBMP21_30       AGAACGTTGAACC      13       38     30.5        0.021  REJECTED   
+    SlBMP21_32       AGAACGTTGCAGC      13       40     35.5        0.020  REJECTED   
+    SlBMP21_22       AGAACGTTAC         10       28     13.4        0.023  acceptable 
+    SlBMP21_24       AGAACGCTGC         10       32     24.7        0.025  REJECTED   
+
+    band prefers      : SlBMP21_22  (13.4 C, acceptable)  efficiency 0.023
+    best measured     : SlBMP21_38  (30.1 C, REJECTED)  efficiency 0.026
+    band picked best  : NO
+                        the band's pick is 1.13x worse
+    within-locus rank correlation, efficiency vs NN Tm       rho = -0.60  P = 0.285
+    within-locus rank correlation, efficiency vs |Wallace-30| rho = -0.53  P = 0.361
+      (if the rule transferred, the second would be NEGATIVE: designs nearer 30 C editing better)
+    efficiency spread : 0.020 to 0.026  (1.30x)
+
+==============================================================================
+Vu2022  Solanum lycopersicum / SlALC   (targeted deep sequencing of transformed explants)
+  source: Vu TV et al. 2022 BioDesign Res 2022:0001, Supplemental Table 5
+
+    design           PBS                nt  Wallace NN(tool)   efficiency  tool says  
+    SlALC_38         TTTACTTCCGGTG      13       38     29.5        0.015  REJECTED   
+    SlALC_32         TTTACTTCCGGCA      13       38     32.2        0.020  REJECTED   
+    SlALC_30         TTTACTTCCTGTA      13       34     22.5        0.015  acceptable 
+    SlALC_20         TTTACTTCAT         10       24      5.2        0.015  REJECTED   
+    SlALC_22         TTTACTCCCT         10       28     12.4        0.014  acceptable 
+
+    band prefers      : SlALC_22  (12.4 C, acceptable)  efficiency 0.014
+    best measured     : SlALC_32  (32.2 C, REJECTED)  efficiency 0.020
+    band picked best  : NO
+                        the band's pick is 1.43x worse
+    within-locus rank correlation, efficiency vs NN Tm       rho = +0.67  P = 0.215
+    within-locus rank correlation, efficiency vs |Wallace-30| rho = +0.80  P = 0.102
+      (if the rule transferred, the second would be NEGATIVE: designs nearer 30 C editing better)
+    efficiency spread : 0.014 to 0.020  (1.43x)
+
+==============================================================================
+Vu2022  Solanum lycopersicum / SlALS1   (targeted deep sequencing of transformed explants)
+  source: Vu TV et al. 2022 BioDesign Res 2022:0001, Supplemental Table 5
+
+    design           PBS                nt  Wallace NN(tool)   efficiency  tool says  
+    SlALS1_38        CACTTGACCTGTA      13       38     28.4        0.077  REJECTED   
+    SlALS1_34a       CACTTGACCTGCT      13       40     33.3        0.084  REJECTED   
+    SlALS1_34b       CACTTGACCCGTT      13       40     33.8        0.084  REJECTED   
+    SlALS1_24        CACTTGACCC         10       32     19.4        0.079  OPTIMAL    
+    SlALS1_26        CACTTGTCCC         10       32     19.4        0.074  OPTIMAL    
+
+    band prefers      : SlALS1_24  (19.4 C, OPTIMAL)  efficiency 0.079
+    best measured     : SlALS1_34a  (33.3 C, REJECTED)  efficiency 0.084
+    band picked best  : NO
+                        the band's pick is 1.06x worse
+    within-locus rank correlation, efficiency vs NN Tm       rho = +0.79  P = 0.112
+    within-locus rank correlation, efficiency vs |Wallace-30| rho = +0.81  P = 0.096
+      (if the rule transferred, the second would be NEGATIVE: designs nearer 30 C editing better)
+    efficiency spread : 0.074 to 0.084  (1.14x)
+
+==============================================================================
+Xu2026  Glycine max / GmWD40   (Hi-TOM of transgenic hairy roots (3 replicates))
+  source: Xu N et al. 2026 Plant Commun 7:101881, Supplemental Tables 1 and 2
+
+    design           PBS                nt  Wallace NN(tool)   efficiency  tool says  
+    N-PE3max         CCCAGCCCGATTG      13       44     38.5 2.020 +/- 0.08  REJECTED   
+    N-PE3max-Tm30    CCCAGCCC            8       30     16.1 1.550 +/- 0.07  OPTIMAL    
+
+    band prefers      : N-PE3max-Tm30  (16.1 C, OPTIMAL)  efficiency 1.550
+    best measured     : N-PE3max  (38.5 C, REJECTED)  efficiency 2.020
+    band picked best  : NO
+                        the band's pick is 1.30x worse
+    efficiency spread : 1.550 to 2.020  (1.30x)
+
+==============================================================================
+INTERNAL CONTROL -- designs sharing an identical PBS
+
+    rice_osacc1  PBS CAGTTAGCGAGGA (13 nt), identical in 2 designs
+      peACC1 14.580,  peACC3 1.040
+      RT template lengths: 10, 20
+      efficiency differs 14.0-fold with the PBS held EXACTLY constant,
+      so that difference cannot be a PBS melting-temperature effect.
+
+==============================================================================
+VERDICT
+
+    comparison groups tested          : 5
+    groups where the band picked best : 0 of 5
+      rice_osacc1        band chose peACC2         (3.130) over peACC1         (14.580)
+      tomato_slbmp21     band chose SlBMP21_22     (0.023) over SlBMP21_38     (0.026)
+      tomato_slalc       band chose SlALC_22       (0.014) over SlALC_32       (0.020)
+      tomato_slals1      band chose SlALS1_24      (0.079) over SlALS1_34a     (0.084)
+      soybean_gmwd40     band chose N-PE3max-Tm30  (1.550) over N-PE3max       (2.020)
+
+    In no group did the band identify the best-performing design. The rice
+    design at the published 30 C Wallace optimum (peACC2) edited 4.7x worse
+    than one the band rejects (peACC1), and the soybean construct built
+    specifically to reach 30 C edited 23% worse than the design it replaced.
+
+    HOW FAR THIS GOES, HONESTLY. These datasets are small; the tomato
+    efficiencies sit near the detection floor and the original authors report
+    no significant difference among them; the tomato Tm values describe
+    MISMATCHED duplexes, which a perfect-duplex model cannot reproduce; and
+    in soybean the RNA linker changes along with the PBS. A null from
+    underpowered data is weak evidence of absence, not evidence of no effect.
+    What it does establish is that the band is not supported as a predictor,
+    which is why the manuscript now reports it as the published plant design
+    convention rather than as a validated one.
+
+    Studies examined and rejected:
+      Lin Q et al. 2020 Nat Biotechnol   used to build the tool -- not held out
+      Lin Q et al. 2021 Nat Biotechnol   the rice PBS Tm band is calibrated on it -- not held out
+      Vu TV et al. 2024                  used to build the tool -- not held out
+      Zhang Y et al. 2023 (SmartPE)      no per-design efficiency column in the supplement
+      Zhang H et al. 2023                RT assistant mutations vary together with the editor -- confounded
+      Jiang Y et al. 2024 Cell           supplements are transcriptome, off-target and primer tables
+      Zou J et al. 2024 aBIOTECH         one pegRNA per locus -- no within-target contrast
+      Tang X et al. 2020 Mol Plant       PBS held constant across the compared constructs

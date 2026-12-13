@@ -1,0 +1,105 @@
+{
+ "generated_by": "analysis/derive_figureS6_data.py",
+ "steps": [
+  {
+   "n": 176,
+   "label": "pegRNAs parsed from the published supplementary tables",
+   "detail": "Lin2020_S1 86, Lin2021_S1 75, Vu2024_S1 15"
+  },
+  {
+   "n": 162,
+   "label": "passed protospacer and PAM verification against the genomic window",
+   "detail": "148 carry a published PBS sequence; 144 of those reconstruct exactly"
+  },
+  {
+   "n": 141,
+   "label": "scored and merged into the canonical benchmark set",
+   "detail": "27 target sites; Oryza sativa 129, Solanum lycopersicum 7, Triticum aestivum 5"
+  },
+  {
+   "n": 136,
+   "label": "carry a published-design rank percentile and enter the recovery analysis",
+   "detail": "26 target sites"
+  }
+ ],
+ "losses": [
+  {
+   "n": 14,
+   "label": "failed verification",
+   "breakdown": [
+    {
+     "n": 11,
+     "why": "protospacer not found in the genomic window"
+    },
+    {
+     "n": 3,
+     "why": "protospacer found but the sequence disagrees"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "label": "verified but not in the scored set",
+   "breakdown": [
+    {
+     "n": 4,
+     "why": "all 4 designs at OsAAT-T1, a locus absent from the scored set"
+    },
+    {
+     "n": 9,
+     "why": "all 9 designs at OsPDS-T1, a locus absent from the scored set"
+    },
+    {
+     "n": 2,
+     "why": "all 2 designs at SlCAB13, a locus absent from the scored set"
+    },
+    {
+     "n": 1,
+     "why": "the one design at SlEPSPS1, a locus absent from the scored set"
+    },
+    {
+     "n": 1,
+     "why": "the one design at SlHKT1;2, a locus absent from the scored set"
+    },
+    {
+     "n": 1,
+     "why": "the one design at SlMBP21, a locus absent from the scored set"
+    },
+    {
+     "n": 1,
+     "why": "the one design at SlPRD, a locus absent from the scored set"
+    },
+    {
+     "n": 1,
+     "why": "the one design at OsACC-T1, a locus otherwise retained"
+    },
+    {
+     "n": 1,
+     "why": "the one design at SlWH9, a locus otherwise retained"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "label": "scored but carry no published rank percentile",
+   "breakdown": [
+    {
+     "n": 5,
+     "why": "all at OsROC5-T1"
+    }
+   ]
+  }
+ ],
+ "not_reproducible": {
+  "step": "162 \u2192 141",
+  "note": "No deposited file explains which verified records were scored. The dropped rows span the same 6-17 nt published PBS length range as the rows that were kept, so length is not the discriminator, and the scoring script is not in the archive."
+ },
+ "checks": {
+  "cascade_is_nested": true,
+  "parsed": 176,
+  "verified": 162,
+  "scored": 141,
+  "ranked": 136,
+  "median_percentile": 92.3
+ }
+}

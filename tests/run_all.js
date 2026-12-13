@@ -55,6 +55,7 @@ const SUITE = [
   ['test_gblock_and_scorers.js', 'gBlock enzyme sites, structure risk, spacer specificity', /^\d+ passed, 0 failed/m],
   ['test_exports.js',              'the four export builders run',              /^\d+ passed, 0 failed/m],
   ['test_target_site_registry.js', 'one target site, however many studies numbered it', /^\d+ passed, 0 failed/m],
+  ['test_cds_genomic_mapping.js',  'CDS positions map to the right genomic base',      /^\d+ passed, 0 failed/m],
 ];
 
 console.log('Plant Prime Editor — test suite');

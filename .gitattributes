@@ -24,3 +24,4 @@
 # SVG and CSV are text and should be diffable.
 *.svg   text
 *.csv   text
+*.mp4   binary

@@ -12,7 +12,7 @@ case — and five of the six raised SystemExit with a MESSAGE but a non-zero STA
     build_editable_figures.py    exits 1
     build_figure7_blocks.py      exits 1
     build_figure6_editable.py    exits 1
-    place_figureS3_slide.py      exits 1
+    place_figureS8_slide.py      exits 1
 
 A reviewer running the suite against the published archive would have met five failures for a
 file the archive is deliberately not meant to contain. The README had been promising the

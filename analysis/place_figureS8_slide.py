@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
+# RENUMBERED 13 December 2026: this builder was named place_figureS3_slide.py and labelled its output
+# "Figure S3". It draws the four interface screenshots, which the submitted
+# supplement numbers Figure S8. Running it unchanged put the wrong number on the slide.
 """
-place_figureS3_slide.py — rebuild the Figure S3 slide around the current composite.
+place_figureS8_slide.py — rebuild the Figure S8 slide around the current composite.
 
-Figure S3 is the one main-sequence figure that has to stay a placed image: it is a set of
+Figure S8 is the one main-sequence figure that has to stay a placed image: it is a set of
 interface captures, so there are no shapes to draw. What it should not do is waste the slide.
 The single-column composite was 2.91 x 5.65 in on a 13.33 in slide — 22 per cent of the width,
 with the four screenshots too small to read and empty margins either side. With the panels laid
-out two across and two down by assemble_figureS3.py the composite is close to the slide's own
+out two across and two down by assemble_figureS8.py the composite is close to the slide's own
 proportions, so it can be placed nearly full width.
 
 The image is scaled from its real pixel aspect rather than a hardcoded box, so recapturing a
 panel at a different size cannot silently stretch the figure. The caption's resolution note is
 rewritten from the file itself for the same reason.
 
-    python3 analysis/place_figureS3_slide.py [path/to/Figures.pptx]
+    python3 analysis/place_figureS8_slide.py [path/to/Figures.pptx]
 """
 import os, sys
 
@@ -39,7 +42,7 @@ def _ppe_out_path(deck_path):
     return root + '_edited' + ext
 
 DECK = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_DECK
-IMG = os.path.join(ROOT, '..', 'FigureS3_capture_kit', 'FigureS3_interface_walkthrough.png')
+IMG = os.path.join(ROOT, '..', 'FigureS8_capture_kit', 'FigureS8_interface_walkthrough.png')
 
 SLIDE_W, SLIDE_H = 13.33, 7.50
 MAX_W, TOP = 11.60, 0.78          # leaves room for the two caption lines beneath
@@ -95,7 +98,7 @@ def _caption():
 
 def main():
     if not os.path.exists(IMG):
-        sys.exit('  composite not found: %s\n  run analysis/assemble_figureS3.py first' % IMG)
+        sys.exit('  composite not found: %s\n  run analysis/assemble_figureS8.py first' % IMG)
     im = Image.open(IMG)
     px, py = im.size
     dpi = im.info.get('dpi', (300, 300))[0] or 300
@@ -104,10 +107,10 @@ def main():
     prs = Presentation(DECK)
     n_before = len(prs.slides._sldIdLst)
     hits = [i for i, sl in enumerate(prs.slides)
-            if any(sh.has_text_frame and sh.text_frame.text.strip().startswith('Figure S3')
+            if any(sh.has_text_frame and sh.text_frame.text.strip().startswith('Figure S8')
                    for sh in sl.shapes)]
     if len(hits) != 1:
-        sys.exit('  expected exactly one Figure S3 slide, found %d' % len(hits))
+        sys.exit('  expected exactly one Figure S8 slide, found %d' % len(hits))
     old = hits[0]
 
     # fit to width, then fall back to height if that would run into the caption
@@ -120,13 +123,13 @@ def main():
     x = (SLIDE_W - w) / 2.0
 
     s = blank_slide(prs)
-    text(s, 0.42, 0.26, 12.49, 0.40, 'Figure S3   Interface walkthrough', size=17, bold=True)
+    text(s, 0.42, 0.26, 12.49, 0.40, 'Figure S8   Interface walkthrough', size=17, bold=True)
     s.shapes.add_picture(IMG, IN(x), IN(TOP), IN(w), IN(h))
 
     cy = TOP + h + CAP_GAP
     text(s, 0.42, cy, 12.49, 0.56, _caption(), size=9.4, colour=INK)
     text(s, 0.42, cy + 0.46, 12.49, 0.20,
-         'Supplied at full resolution as FigureS3_interface_walkthrough.png and .tif '
+         'Supplied at full resolution as FigureS8_interface_walkthrough.png and .tif '
          '(%d x %d px, %d dpi = %.0f x %.0f mm). This slide is a placed image, not editable '
          'shapes.' % (px, py, dpi, 25.4 * px / dpi, 25.4 * py / dpi),
          size=8.0, italic=True, colour=MUTED)
@@ -141,7 +144,7 @@ def main():
     print('  composite   : %d x %d px, %d dpi, aspect %.3f' % (px, py, dpi, aspect))
     print('  placed at   : %.2f x %.2f in  (was 2.91 x 5.65)' % (w, h))
     print('  slide width used: %.0f%%  (was 22%%)' % (100 * w / SLIDE_W))
-    print('  Figure S3 rebuilt at slide %d, %d shapes' % (old + 1, len(s.shapes)))
+    print('  Figure S8 rebuilt at slide %d, %d shapes' % (old + 1, len(s.shapes)))
 
 
 if __name__ == '__main__':

@@ -21,10 +21,20 @@ import sys, warnings
 import numpy as np, pandas as pd
 from scipy import stats
 import matplotlib; matplotlib.use('Agg')
+# A fixed salt makes SVG element ids a deterministic function of the figure's
+# content. Without it matplotlib derives them from a per-process salt, so two
+# runs over identical inputs produce SVGs that differ in every clip-path id and
+# the file reads as modified in git after any verification run.
+matplotlib.rcParams['svg.hashsalt'] = 'analyse_benchmark.py'
 matplotlib.rcParams.update({'svg.fonttype':'none','font.family':'Arial, Helvetica, sans-serif',
     'font.size':8,'axes.labelsize':8.5,'axes.titlesize':9.5,'xtick.labelsize':8,'ytick.labelsize':8,
     'legend.fontsize':8,'axes.linewidth':.8,'axes.spines.top':False,'axes.spines.right':False})
 import matplotlib.pyplot as plt
+# The strip plot separates overlapping points by jittering them horizontally.
+# Drawn from numpy's global generator with no seed, that jitter moved every point
+# on every run and was the second reason this figure never reproduced. The spread
+# is cosmetic, so it only has to be the SAME arbitrary spread each time.
+_JITTER = np.random.default_rng(0)
 import os as _os
 _HERE = _os.path.dirname(_os.path.abspath(__file__))
 _DATA = _os.path.join(_HERE, '..', 'data')
@@ -242,7 +252,7 @@ try:
     for patch,c in zip(bp['boxes'],['#cfd8dc','#9fb3bd','#4d8fa8',BLUE]):
         patch.set_facecolor(c); patch.set_edgecolor(GREY); patch.set_linewidth(.8)
     for i,d in enumerate(data,1):
-        ax.scatter(np.full(len(d),i)+np.random.uniform(-.14,.14,len(d)),d,s=7,color='black',alpha=.35,zorder=3)
+        ax.scatter(np.full(len(d),i)+_JITTER.uniform(-.14,.14,len(d)),d,s=7,color='black',alpha=.35,zorder=3)
     ax.set_xticklabels(list(q.cat.categories))
     ax.text(.04,.95,f'Q4 vs Q1\nMann–Whitney U\nP = {pu:.1e}',transform=ax.transAxes,va='top',fontsize=7.8)
 except Exception: pass
@@ -295,7 +305,7 @@ ax.set_title('E   Recovery of designs that worked',loc='left',fontweight='bold')
 ax = fig.add_subplot(gs[1,2])
 ax.axis('off')
 
-fig.savefig(_OUT_SVG,format='svg',bbox_inches='tight')
+fig.savefig(_OUT_SVG,format='svg',bbox_inches='tight', metadata={'Date': None})
 print('  wrote benchmark_figure.svg')
 
 rule('DONE')

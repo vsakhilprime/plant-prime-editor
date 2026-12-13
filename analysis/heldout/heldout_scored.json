@@ -1,0 +1,409 @@
+{
+ "generated_by": "analysis/heldout_pbs_tm.py",
+ "build_fingerprint": "98b8c5c6",
+ "band_optimal": [
+  14,
+  20
+ ],
+ "band_acceptable": [
+  10,
+  24
+ ],
+ "n_groups": 5,
+ "n_band_picked_best": 0,
+ "rejected_studies": [
+  {
+   "study": "Lin Q et al. 2020 Nat Biotechnol",
+   "reason": "used to build the tool -- not held out"
+  },
+  {
+   "study": "Lin Q et al. 2021 Nat Biotechnol",
+   "reason": "the rice PBS Tm band is calibrated on it -- not held out"
+  },
+  {
+   "study": "Vu TV et al. 2024",
+   "reason": "used to build the tool -- not held out"
+  },
+  {
+   "study": "Zhang Y et al. 2023 (SmartPE)",
+   "reason": "no per-design efficiency column in the supplement"
+  },
+  {
+   "study": "Zhang H et al. 2023",
+   "reason": "RT assistant mutations vary together with the editor -- confounded"
+  },
+  {
+   "study": "Jiang Y et al. 2024 Cell",
+   "reason": "supplements are transcriptome, off-target and primer tables"
+  },
+  {
+   "study": "Zou J et al. 2024 aBIOTECH",
+   "reason": "one pegRNA per locus -- no within-target contrast"
+  },
+  {
+   "study": "Tang X et al. 2020 Mol Plant",
+   "reason": "PBS held constant across the compared constructs"
+  }
+ ],
+ "groups": [
+  {
+   "id": "rice_osacc1",
+   "study": "Xu2020",
+   "species": "Oryza sativa",
+   "locus": "OsACC1",
+   "assay": "precise edits among hygromycin-selected T0 lines",
+   "source": "Xu R et al. 2020 Plant Commun 1:100043, Table 1 and Supplemental Table 4",
+   "band_pick": "peACC2",
+   "best": "peACC1",
+   "band_picked_best": false,
+   "designs": [
+    {
+     "id": "peACC1",
+     "pbs": "CAGTTAGCGAGGA",
+     "pbs_len": 13,
+     "rtt_len": 10,
+     "nn_tm": 32.2,
+     "wallace": 40,
+     "tm_reported": null,
+     "efficiency": 14.58,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": true,
+     "notes": "reference design"
+    },
+    {
+     "id": "peACC2",
+     "pbs": "CAGTTAGCGA",
+     "pbs_len": 10,
+     "rtt_len": 13,
+     "nn_tm": 17.9,
+     "wallace": 30,
+     "tm_reported": null,
+     "efficiency": 3.13,
+     "sem": null,
+     "verdict": "OPTIMAL",
+     "perfect_match": true,
+     "notes": "Wallace Tm is exactly 30 C -- the published plant optimum"
+    },
+    {
+     "id": "peACC3",
+     "pbs": "CAGTTAGCGAGGA",
+     "pbs_len": 13,
+     "rtt_len": 20,
+     "nn_tm": 32.2,
+     "wallace": 40,
+     "tm_reported": null,
+     "efficiency": 1.04,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": true,
+     "notes": "PBS identical to peACC1; only the RT template differs"
+    },
+    {
+     "id": "peACC4",
+     "pbs": "CAGTTAGCGAGGATG",
+     "pbs_len": 15,
+     "rtt_len": 34,
+     "nn_tm": 36.6,
+     "wallace": 46,
+     "tm_reported": null,
+     "efficiency": 0.0,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": true,
+     "notes": "no edited lines recovered"
+    }
+   ]
+  },
+  {
+   "id": "tomato_slbmp21",
+   "study": "Vu2022",
+   "species": "Solanum lycopersicum",
+   "locus": "SlBMP21",
+   "assay": "targeted deep sequencing of transformed explants",
+   "source": "Vu TV et al. 2022 BioDesign Res 2022:0001, Supplemental Table 5",
+   "band_pick": "SlBMP21_22",
+   "best": "SlBMP21_38",
+   "band_picked_best": false,
+   "designs": [
+    {
+     "id": "SlBMP21_38",
+     "pbs": "AGAACGTTGAAGG",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 30.1,
+     "wallace": 38,
+     "tm_reported": 38.0,
+     "efficiency": 0.026,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": true,
+     "notes": "perfectly matched PBS; reported Wallace Tm 38"
+    },
+    {
+     "id": "SlBMP21_30",
+     "pbs": "AGAACGTTGAACC",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 30.5,
+     "wallace": 38,
+     "tm_reported": 30.0,
+     "efficiency": 0.021,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 30"
+    },
+    {
+     "id": "SlBMP21_32",
+     "pbs": "AGAACGTTGCAGC",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 35.5,
+     "wallace": 40,
+     "tm_reported": 32.0,
+     "efficiency": 0.02,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 32"
+    },
+    {
+     "id": "SlBMP21_22",
+     "pbs": "AGAACGTTAC",
+     "pbs_len": 10,
+     "rtt_len": null,
+     "nn_tm": 13.4,
+     "wallace": 28,
+     "tm_reported": 22.0,
+     "efficiency": 0.023,
+     "sem": null,
+     "verdict": "acceptable",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 22"
+    },
+    {
+     "id": "SlBMP21_24",
+     "pbs": "AGAACGCTGC",
+     "pbs_len": 10,
+     "rtt_len": null,
+     "nn_tm": 24.7,
+     "wallace": 32,
+     "tm_reported": 24.0,
+     "efficiency": 0.025,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 24"
+    }
+   ]
+  },
+  {
+   "id": "tomato_slalc",
+   "study": "Vu2022",
+   "species": "Solanum lycopersicum",
+   "locus": "SlALC",
+   "assay": "targeted deep sequencing of transformed explants",
+   "source": "Vu TV et al. 2022 BioDesign Res 2022:0001, Supplemental Table 5",
+   "band_pick": "SlALC_22",
+   "best": "SlALC_32",
+   "band_picked_best": false,
+   "designs": [
+    {
+     "id": "SlALC_38",
+     "pbs": "TTTACTTCCGGTG",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 29.5,
+     "wallace": 38,
+     "tm_reported": 38.0,
+     "efficiency": 0.015,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": true,
+     "notes": "perfectly matched PBS; reported Wallace Tm 38"
+    },
+    {
+     "id": "SlALC_32",
+     "pbs": "TTTACTTCCGGCA",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 32.2,
+     "wallace": 38,
+     "tm_reported": 32.0,
+     "efficiency": 0.02,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 32"
+    },
+    {
+     "id": "SlALC_30",
+     "pbs": "TTTACTTCCTGTA",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 22.5,
+     "wallace": 34,
+     "tm_reported": 30.0,
+     "efficiency": 0.015,
+     "sem": null,
+     "verdict": "acceptable",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 30"
+    },
+    {
+     "id": "SlALC_20",
+     "pbs": "TTTACTTCAT",
+     "pbs_len": 10,
+     "rtt_len": null,
+     "nn_tm": 5.2,
+     "wallace": 24,
+     "tm_reported": 20.0,
+     "efficiency": 0.015,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 20"
+    },
+    {
+     "id": "SlALC_22",
+     "pbs": "TTTACTCCCT",
+     "pbs_len": 10,
+     "rtt_len": null,
+     "nn_tm": 12.4,
+     "wallace": 28,
+     "tm_reported": 22.0,
+     "efficiency": 0.014,
+     "sem": null,
+     "verdict": "acceptable",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 22"
+    }
+   ]
+  },
+  {
+   "id": "tomato_slals1",
+   "study": "Vu2022",
+   "species": "Solanum lycopersicum",
+   "locus": "SlALS1",
+   "assay": "targeted deep sequencing of transformed explants",
+   "source": "Vu TV et al. 2022 BioDesign Res 2022:0001, Supplemental Table 5",
+   "band_pick": "SlALS1_24",
+   "best": "SlALS1_34a",
+   "band_picked_best": false,
+   "designs": [
+    {
+     "id": "SlALS1_38",
+     "pbs": "CACTTGACCTGTA",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 28.4,
+     "wallace": 38,
+     "tm_reported": 38.0,
+     "efficiency": 0.077,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": true,
+     "notes": "perfectly matched PBS; reported Wallace Tm 38"
+    },
+    {
+     "id": "SlALS1_34a",
+     "pbs": "CACTTGACCTGCT",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 33.3,
+     "wallace": 40,
+     "tm_reported": 34.0,
+     "efficiency": 0.084,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 34"
+    },
+    {
+     "id": "SlALS1_34b",
+     "pbs": "CACTTGACCCGTT",
+     "pbs_len": 13,
+     "rtt_len": null,
+     "nn_tm": 33.8,
+     "wallace": 40,
+     "tm_reported": 34.0,
+     "efficiency": 0.084,
+     "sem": null,
+     "verdict": "REJECTED",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 34"
+    },
+    {
+     "id": "SlALS1_24",
+     "pbs": "CACTTGACCC",
+     "pbs_len": 10,
+     "rtt_len": null,
+     "nn_tm": 19.4,
+     "wallace": 32,
+     "tm_reported": 24.0,
+     "efficiency": 0.079,
+     "sem": null,
+     "verdict": "OPTIMAL",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 24"
+    },
+    {
+     "id": "SlALS1_26",
+     "pbs": "CACTTGTCCC",
+     "pbs_len": 10,
+     "rtt_len": null,
+     "nn_tm": 19.4,
+     "wallace": 32,
+     "tm_reported": 26.0,
+     "efficiency": 0.074,
+     "sem": null,
+     "verdict": "OPTIMAL",
+     "perfect_match": false,
+     "notes": "mismatched PBS; reported duplex Wallace Tm 26"
+    }
+   ]
+  },
+  {
+   "id": "soybean_gmwd40",
+   "study": "Xu2026",
+   "species": "Glycine max",
+   "locus": "GmWD40",
+   "assay": "Hi-TOM of transgenic hairy roots (3 replicates)",
+   "source": "Xu N et al. 2026 Plant Commun 7:101881, Supplemental Tables 1 and 2",
+   "band_pick": "N-PE3max-Tm30",
+   "best": "N-PE3max",
+   "band_picked_best": false,
+   "designs": [
+    {
+     "id": "N-PE3max",
+     "pbs": "CCCAGCCCGATTG",
+     "pbs_len": 13,
+     "rtt_len": 21,
+     "nn_tm": 38.5,
+     "wallace": 44,
+     "tm_reported": null,
+     "efficiency": 2.02,
+     "sem": 0.08,
+     "verdict": "REJECTED",
+     "perfect_match": true,
+     "notes": "reference design"
+    },
+    {
+     "id": "N-PE3max-Tm30",
+     "pbs": "CCCAGCCC",
+     "pbs_len": 8,
+     "rtt_len": 21,
+     "nn_tm": 16.1,
+     "wallace": 30,
+     "tm_reported": 30.0,
+     "efficiency": 1.55,
+     "sem": 0.07,
+     "verdict": "OPTIMAL",
+     "perfect_match": true,
+     "notes": "PBS truncated to reach Wallace Tm 30 C citing Lin et al. 2021; the RNA linker also changes -- a confound"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3536 @@
+{
+ "generated_by": "analysis/build_insert_reconstruction.js",
+ "build_fingerprint": "98b8c5c6",
+ "worked_example": {
+  "locus": "OsALS-T2 (Lin 2021)",
+  "spacer": "ATTTGGGTATGGTGGTGCAA",
+  "pbs": "CACCACCATA",
+  "rt": "ACCTATCCTCCAATTG"
+ },
+ "shared_with": "tests/test_primer_roundtrip.js via analysis/lib/roundtrip.js",
+ "caveat": "Every construct here is computational. No plasmid in this study was assembled at the bench; a reconstruction that cuts correctly in silico shows the primers encode the intended junctions, not that the clone works.",
+ "vectors_reconstructed": 15,
+ "vectors_failed": 0,
+ "records": [
+  {
+   "vector": "pHEE401E",
+   "vector_name": "pHEE401E",
+   "plant": "dicot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CAGAGAAATCGATTAGTGATTTTT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCACTTTCCCCATGAGTTT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACTCATGGGGAAAGTGGTGAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "ACCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "ACCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pEPPE-dicot",
+   "vector_name": "pEPPE (Dicot)",
+   "plant": "dicot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CAGAGAAATCGATTAGTGATTTTT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCACTTTCCCCATGAGTTT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACTCATGGGGAAAGTGGTGAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "GGCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pVu2024-dicot",
+   "vector_name": "pICH47742::pRPS5a-PE2max-NC (Vu 2024)",
+   "plant": "dicot",
+   "pe_system": "PE2",
+   "enzyme": "BbsI",
+   "recognition_site": "GAAGAC",
+   "cut_offset": 2,
+   "supplies_3prime": true,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATA",
+   "expected_insert_nt": 123,
+   "assembled_product": "CACCGAAGACNNTGCAGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATACGCGNNGTCTTCAAAA",
+   "assembled_product_nt": 155,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": null
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 57,
+     "strand": "+",
+     "start": 1,
+     "end": 57,
+     "anneals": true,
+     "seq": "CACCGAAGACNNTGCAGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 94,
+     "end": 113,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 57,
+     "strand": "-",
+     "start": 99,
+     "end": 155,
+     "anneals": true,
+     "seq": "TTTTGAAGACNNCGCGTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 99,
+     "end": 128,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGCCTCTGCCGACAGTGGTCCCAA"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGCTGGATCACTCCCTGGCCCTCT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 155,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGAAGACNNTGCAGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATACGCGGTCTTCNNGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNTGCAGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNCGCGTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGACCCGGGTTCGATTCCCGGCTGGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GGTTTAACGCGTAACTAGATAGAACAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TCGATTCCCGGCTGGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTAACTAGATAGAACAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGACCCGGGTTCGATTCCCGGCTGGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 41,
+     "strand": "-",
+     "start": 99,
+     "end": 139,
+     "anneals": true,
+     "seq": "TATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GGTTTAACGCGTAACTAGATAGAACTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNTGCAGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNCGCGTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_BbsI_Protocol_Note",
+     "role": "BbsI cloning protocol reference",
+     "length": 37,
+     "strand": "+",
+     "start": 1,
+     "end": 37,
+     "anneals": true,
+     "seq": "CACCGAAGACNNTGCAGATTTGGGTATGGTGGTGCAA"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACGCGTAACTAGATAGAACAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "TGCA",
+    "released_right_overhang": "CGCG",
+    "declared_left_overhang": "TGCA",
+    "declared_right_overhang": "CGCG",
+    "sites_face": "+-",
+    "fragment_nt": 123
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pYPQ166-OsPE2",
+   "vector_name": "pYPQ166-OsPE2 (Rice/Wheat)",
+   "plant": "monocot",
+   "pe_system": "PE2",
+   "enzyme": "BsmBI",
+   "recognition_site": "CGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCCGTCTCNTGGCGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACGAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCCGTCTCNTGGCGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGCTGGAAGCCGGGAACACTGGGT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACGCGCTTGCTGCTTGGATGCCC"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCCGTCTCNTGGCGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACGGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNTGGCGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTAAAAGAGTTGTGCAGATGATCCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CCAGTGTGATGGATATCTGCAGAAAAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGTGCAGATGATCCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GGATATCTGCAGAAAAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTAAAAGAGTTGTGCAGATGATCCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CCAGTGTGATGGATATCTGCAGAAAAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNTGGCGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTGATGGATATCTGCAGAAAAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "TGGC",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "TGGC",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "ePE2-rice",
+   "vector_name": "ePE2",
+   "plant": "monocot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 22,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CAGAGCTATGACCATGATTACG"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCACTTTCCCCATGAGTTT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACTCATGGGGAAAGTGGTGAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "ACCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "ACCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pEPPE-mono",
+   "vector_name": "ePPE (Monocot, protoplast)",
+   "plant": "monocot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACCGCATCAGGCGCCATTCGCCAT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCGGGCAGTGAGCGCAACGCAATT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TAAAAGAGTTGTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTATGACCATGATTACGCCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGATTACGCCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TAAAAGAGTTGTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTATGACCATGATTACGCCAAGCTAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GACCATGATTACGCCAAGCTAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "GGCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pPPE-mono",
+   "vector_name": "pH-nCas9-PPE-V2 (Monocot, paired pegRNA)",
+   "plant": "monocot",
+   "pe_system": "PPE",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAAACTCTCTCGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAATTTTTT",
+   "expected_insert_nt": 174,
+   "assembled_product": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAAACTCTCTCGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 204,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": "AACTCTCT",
+    "tevopreQ1": "CGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAA",
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 107,
+     "strand": "-",
+     "start": 98,
+     "end": 204,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGGATGGCGGCCTGAAGCCACACA"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGC"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 204,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAAACTCTCTCGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P9_pegRNA2_Fwd",
+     "role": "PPE pegRNA-2 cloning",
+     "length": 55,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGGGTATGGTGGTGCAATGGGGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P10_pegRNA2_ScaffRev",
+     "role": "PPE pegRNA-2 cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P11_pegRNA2_RT2PBS2_Rev",
+     "role": "PPE pegRNA-2 cloning",
+     "length": 89,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATCCTCCAATTGCACCACCATAGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P12_pegRNA2_Verify_Rev",
+     "role": "PPE pegRNA-2 verification",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCACTTTCCCCATGAGTTT"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 107,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAGCGTGCATAATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCAGGCATGCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAGCGTGCATAATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 92,
+     "strand": "-",
+     "start": 98,
+     "end": 189,
+     "anneals": true,
+     "seq": "AAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 117,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGCTAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 107,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCACTGCAGGCATGCAAGCTAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "GGCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 174
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pCE3-BsmBI-dicot",
+   "vector_name": "pCE3-PE3 BsmBI (Dicot)",
+   "plant": "dicot",
+   "pe_system": "PE3",
+   "enzyme": "BsmBI",
+   "recognition_site": "CGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCCGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACGAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCCGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CAGAGAAATCGATTAGTGATTTTT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCACTTTCCCCATGAGTTT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCCGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACGGGTG"
+    },
+    {
+     "name": "P7_NickSgRNA_PCR_Fwd",
+     "role": "Nick sgRNA PCR cloning — use ONLY if vector has no pre-built nick cassette",
+     "length": 35,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCCGTCTCNACCGGGGTATGGTGGTGCAATGGG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACTCATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_Nick_Top",
+     "role": "Nick sgRNA cassette 2",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACCGGGGTATGGTGGTGCAATGGG"
+    },
+    {
+     "name": "P_Nick_Bot",
+     "role": "Nick sgRNA cassette 2",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAACCCCATTGCACCACCATACCC"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "ACCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "ACCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pEPPE3-dual-dicot",
+   "vector_name": "pEPPE3-Dual (Dicot)",
+   "plant": "dicot",
+   "pe_system": "PPE",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAAACTCTCTCGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAATTTTTT",
+   "expected_insert_nt": 174,
+   "assembled_product": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAAACTCTCTCGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 204,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": "AACTCTCT",
+    "tevopreQ1": "CGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAA",
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 107,
+     "strand": "-",
+     "start": 98,
+     "end": 204,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CAGAGAAATCGATTAGTGATTTTT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCACTTTCCCCATGAGTTT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 204,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAAACTCTCTCGCGGTTCTATCTAGTTACGCGTTAAACCAACTAGAATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P9_pegRNA2_Fwd",
+     "role": "PPE pegRNA-2 cloning",
+     "length": 55,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNACCGGGGTATGGTGGTGCAATGGGGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P10_pegRNA2_ScaffRev",
+     "role": "PPE pegRNA-2 cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P11_pegRNA2_RT2PBS2_Rev",
+     "role": "PPE pegRNA-2 cloning",
+     "length": 89,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATCCTCCAATTGCACCACCATAGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P12_pegRNA2_Verify_Rev",
+     "role": "PPE pegRNA-2 verification",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCACTTTCCCCATGAGTTT"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 107,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ATGGGGAAAGTGGTGAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACCAGATCGATTAGTGATTTTTGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 92,
+     "strand": "-",
+     "start": 98,
+     "end": 189,
+     "anneals": true,
+     "seq": "AAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 117,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AGAAAAACTCATGGGGAAAGTGGTGAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNACCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 107,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATTCTAGTTGGTTTAACGCGTAACTAGATAGAACCGCGAGAGAGTTTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACTCATGGGGAAAGTGGTGAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "ACCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "ACCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 174
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "nCas9-PPE",
+   "vector_name": "nCas9-PPE",
+   "plant": "monocot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACCGCATCAGGCGCCATTCGCCAT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCGGGCAGTGAGCGCAACGCAATT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TAAAAGAGTTGTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTATGACCATGATTACGCCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGATTACGCCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TAAAAGAGTTGTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTATGACCATGATTACGCCAAGCTAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GACCATGATTACGCCAAGCTAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "GGCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pH-nCas9-PPE",
+   "vector_name": "pH-nCas9-PPE",
+   "plant": "monocot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGGATGGCGGCCTGAAGCCACACA"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGC"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAGCGTGCATAATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCAGGCATGCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAGCGTGCATAATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGCTAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCACTGCAGGCATGCAAGCTAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "GGCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pSpG-PPE",
+   "vector_name": "pSpG-PPE",
+   "plant": "monocot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACCGCATCAGGCGCCATTCGCCAT"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCGGGCAGTGAGCGCAACGCAATT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TAAAAGAGTTGTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTATGACCATGATTACGCCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGATTACGCCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TAAAAGAGTTGTGCAGATGATCCGTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTATGACCATGATTACGCCAAGCTAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GACCATGATTACGCCAAGCTAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "GGCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pH-ePPE",
+   "vector_name": "pH-ePPE",
+   "plant": "monocot",
+   "pe_system": "PE2",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": false,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTT",
+   "expected_insert_nt": 129,
+   "assembled_product": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCAAAA",
+   "assembled_product_nt": 159,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": "TTTTTT"
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 62,
+     "strand": "-",
+     "start": 98,
+     "end": 159,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGGATGGCGGCCTGAAGCCACACA"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGC"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 159,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATATTTTTTGTTTNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAGCGTGCATAATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCAGGCATGCAAGCTAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAGCGTGCATAATAAGCCGGTCTCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 47,
+     "strand": "-",
+     "start": 98,
+     "end": 144,
+     "anneals": true,
+     "seq": "AAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 72,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACGCTGCACTGCAGGCATGCAAGCTAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGCGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 62,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNAAACAAAAAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCACTGCAGGCATGCAAGCTAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGCG",
+    "released_right_overhang": "AAAC",
+    "declared_left_overhang": "GGCG",
+    "declared_right_overhang": "AAAC",
+    "sites_face": "+-",
+    "fragment_nt": 129
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pH35C-epegRNA-ePPEplus",
+   "vector_name": "pH35C-epegRNA-ePPEplus",
+   "plant": "monocot",
+   "pe_system": "PE2max",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": true,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATA",
+   "expected_insert_nt": 123,
+   "assembled_product": "CACCGGTCTCNGGTGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAGCGGNGAGACCAAAA",
+   "assembled_product_nt": 153,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": null
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGGTGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 56,
+     "strand": "-",
+     "start": 98,
+     "end": 153,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNCCGCTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCGGCGAAGTATTCAGGCACGTGG"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTCACGCTGCACTGCAGGCATGCA"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 153,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGGTGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATAGCGGNGAGACCGGTG"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGTGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNCCGCTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACAGACCCGGGTTCGATTCCCGGCTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGGTTTAACGCGTAACTAGATAGAAAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTTCGATTCCCGGCTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CGTAACTAGATAGAAAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "ACAGACCCGGGTTCGATTCCCGGCTGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 41,
+     "strand": "-",
+     "start": 98,
+     "end": 138,
+     "anneals": true,
+     "seq": "TATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGGTTTAACGCGTAACTAGATAGAATATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGGTGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNCCGCTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TAACGCGTAACTAGATAGAAAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GGTG",
+    "released_right_overhang": "CCGC",
+    "declared_left_overhang": "GGTG",
+    "declared_right_overhang": "CCGC",
+    "sites_face": "+-",
+    "fragment_nt": 123
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  },
+  {
+   "vector": "pH-2x35S-DualPE",
+   "vector_name": "pH-2x35S-DualPE",
+   "plant": "dicot",
+   "pe_system": "twinPE",
+   "enzyme": "BsaI",
+   "recognition_site": "GGTCTC",
+   "cut_offset": 1,
+   "supplies_3prime": true,
+   "expected_insert": "GATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATA",
+   "expected_insert_nt": 123,
+   "assembled_product": "CACCGGTCTCNGCAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATACGCGNGAGACCAAAA",
+   "assembled_product_nt": 153,
+   "components": {
+    "spacer_with_pol3_start": "GATTTGGGTATGGTGGTGCAA",
+    "scaffold_nt": 76,
+    "rt_template": "ACCTATCCTCCAATTG",
+    "pbs": "CACCACCATA",
+    "linker": null,
+    "tevopreQ1": null,
+    "poly_t_terminator": null
+   },
+   "primers": [
+    {
+     "name": "P1_SpacerFwd",
+     "role": "pegRNA cloning (Golden Gate)",
+     "length": 56,
+     "strand": "+",
+     "start": 1,
+     "end": 56,
+     "anneals": true,
+     "seq": "CACCGGTCTCNGCAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P2_ScaffoldRev",
+     "role": "pegRNA cloning",
+     "length": 20,
+     "strand": "-",
+     "start": 93,
+     "end": 112,
+     "anneals": true,
+     "seq": "GCACCGACTCGGTGCCACTT"
+    },
+    {
+     "name": "P3_RT_PBS_Rev",
+     "role": "pegRNA cloning (overlap extension)",
+     "length": 56,
+     "strand": "-",
+     "start": 98,
+     "end": 153,
+     "anneals": true,
+     "seq": "TTTTGGTCTCNCGCGTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P4_RT_PBS_Fwd_overlap",
+     "role": "pegRNA cloning (3-fragment Gibson assembly ONLY)",
+     "length": 30,
+     "strand": "+",
+     "start": 98,
+     "end": 127,
+     "anneals": true,
+     "seq": "GCACCGAGTCGGTGCACCTATCCTCCAATT"
+    },
+    {
+     "name": "P5_Verify_Fwd",
+     "role": "Colony verification by Sanger sequencing",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GGCGGCGCTCTTGTTCATGGCGTA"
+    },
+    {
+     "name": "P6_Verify_Rev",
+     "role": "Colony verification",
+     "length": 24,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TGTCTGGGATGCGCTTCCTGGCCT"
+    },
+    {
+     "name": "gBlock_Insert_Sequence",
+     "role": "Direct synthesis (gBlock strategy)",
+     "length": 153,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "CACCGGTCTCNGCAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGCAAGTTAAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCACCTATCCTCCAATTGCACCACCATACGCGNGAGACCGGTG"
+    },
+    {
+     "name": "PT_MISSING",
+     "role": "twinPE — design incomplete",
+     "length": 2,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "NA"
+    },
+    {
+     "name": "P_BsmBI_Fwd",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGCAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_BsmBI_Rev",
+     "role": "BsmBI alt cloning",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNCGCGTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Gibson_Fwd",
+     "role": "Gibson Assembly cloning (replaces P1 for Gibson)",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTAAGCTTGTTCACTGCCGTATAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Gibson_Rev",
+     "role": "Gibson Assembly cloning (3' arm, final extension)",
+     "length": 31,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GGTTTAACGCGTAACTAGATAGAACAAAAAA"
+    },
+    {
+     "name": "P_InFusion_Fwd",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTCACTGCCGTATAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_InFusion_Rev",
+     "role": "In-Fusion HD cloning (Takara Bio)",
+     "length": 21,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GTAACTAGATAGAACAAAAAA"
+    },
+    {
+     "name": "P_OS_Fwd",
+     "role": "One-Step PCR + Gibson Assembly — Forward",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GCTAAGCTTGTTCACTGCCGTATAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_OS_Rev",
+     "role": "One-Step PCR + Gibson Assembly — Reverse mega-primer",
+     "length": 41,
+     "strand": "-",
+     "start": 98,
+     "end": 138,
+     "anneals": true,
+     "seq": "TATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_OS_Rev_Arm",
+     "role": "One-Step PCR + Gibson Assembly — Reverse with 3' homology arm",
+     "length": 66,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "GGTTTAACGCGTAACTAGATAGAACTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_Esp3I_Fwd",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AAAACGTCTCNGCAGGATTTGGGTATGGTGGTGCAAGTTTTAGAGCTAGAAATAGC"
+    },
+    {
+     "name": "P_Esp3I_Rev",
+     "role": "Esp3I alternative cloning (isoschizomer of BsmBI)",
+     "length": 56,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "TTTTCGTCTCNCGCGTATGGTGGTGCAATTGGAGGATAGGTGCACCGACTCGGTGC"
+    },
+    {
+     "name": "P_gBlock_Gibson_Rev",
+     "role": "gBlock direct synthesis + Gibson Assembly",
+     "length": 26,
+     "strand": null,
+     "start": null,
+     "end": null,
+     "anneals": false,
+     "seq": "AACGCGTAACTAGATAGAACAAAAAA"
+    }
+   ],
+   "digest": {
+    "fragments": 1,
+    "released_left_overhang": "GCAG",
+    "released_right_overhang": "CGCG",
+    "declared_left_overhang": "GCAG",
+    "declared_right_overhang": "CGCG",
+    "sites_face": "+-",
+    "fragment_nt": 123
+   },
+   "reconstructs_correctly": true,
+   "problem": null
+  }
+ ]
+}

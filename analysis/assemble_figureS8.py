@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
+# RENUMBERED 13 December 2026: this builder was named assemble_figureS3.py and labelled its output
+# "Figure S3". It draws the four interface screenshots, which the submitted
+# supplement numbers Figure S8. Running it unchanged put the wrong number on the slide.
 """
-Assemble Supplementary Figure S3 from four interface screenshots, two across and two down.
+Assemble Supplementary Figure S8 from four interface screenshots, two across and two down.
 
-Takes panelA.png .. panelD.png from FigureS3_capture_kit/, letters them, and writes a TIFF
+Takes panelA.png .. panelD.png from FigureS8_capture_kit/, letters them, and writes a TIFF
 and PNG. Panels are matched on width and never rescaled relative to one another, so interface
 text is the same size in every panel.
 
@@ -21,12 +24,12 @@ leaves the on-screen figure zoomable to the original capture resolution. If this
 ever required to be read at print size without magnification, the single column was the more
 legible arrangement and `--stack` restores it.
 
-    python3 analysis/assemble_figureS3.py [--dir FigureS3_capture_kit] [--dpi N] [--stack]
+    python3 analysis/assemble_figureS8.py [--dir FigureS8_capture_kit] [--dpi N] [--stack]
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 
-d = 'FigureS3_capture_kit'
+d = 'FigureS8_capture_kit'
 PRINT_MM = 170.0                 # double-column width; dpi is derived from it
 dpi = None
 STACK = '--stack' in sys.argv
@@ -92,8 +95,8 @@ for row, rh in zip(cells, row_h):
         x += W + GAPX
     y += LABEL + rh + GAPY
 
-png = os.path.join(d, 'FigureS3_interface_walkthrough.png')
-tif = os.path.join(d, 'FigureS3_interface_walkthrough.tif')
+png = os.path.join(d, 'FigureS8_interface_walkthrough.png')
+tif = os.path.join(d, 'FigureS8_interface_walkthrough.tif')
 out.save(png, dpi=(dpi, dpi))
 out.save(tif, dpi=(dpi, dpi), compression='tiff_lzw')
 print('  layout      : %s' % ('single column' if STACK else '2 across x 2 down'))

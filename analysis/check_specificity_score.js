@@ -1,6 +1,6 @@
 // check_specificity_score.js
 //
-// A weighted term that cannot vary is not a term. Supplementary Table S4 gave the
+// A weighted term that cannot vary is not a term. An earlier draft of the supplement gave the
 // CFD mismatch weights 40% and the seed-weight concentration 15%, citing Doench 2016
 // and Hsu 2013 — and both evaluate to the same number for every possible 20-mer,
 // because the implementation takes the MAXIMUM mismatch weight at each position and
@@ -83,9 +83,9 @@ for (const [name, variant] of cases) {
 }
 
 // the terms the documentation says are CONSTANT must in fact be constant, or the
-// description has drifted the other way and Table S4 needs rewriting again
+// description has drifted the other way and the scoring note needs rewriting again
 const cfd = new Set(res.map(r => r.avgCFDWeight));
-ck('the CFD baseline is still constant, as Table S4 states',
+ck('the CFD baseline is still constant, as the scoring note states',
    cfd.size === 1, [...cfd].slice(0, 4).join(', '));
 
 // 4. relaxed PAMs must score as LESS specific than NGG

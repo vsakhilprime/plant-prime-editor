@@ -11,28 +11,12 @@
 const vm = require('vm');
 const path = require('path');
 const { ctx, q } = require(path.join(__dirname, 'probe.js'));
-const rc = s => s.split('').reverse().map(c => ({ A:'T', T:'A', G:'C', C:'G', N:'N' }[c] || c)).join('');
-const ENZ = { BsaI:['GGTCTC',1,5], BsmBI:['CGTCTC',1,5], Esp3I:['CGTCTC',1,5], BbsI:['GAAGAC',2,6] };
+// The product reconstruction and the digest live in analysis/lib/roundtrip.js, shared with
+// analysis/build_insert_reconstruction.js, which reports the same sequences for
+// Supplementary Table S17. Reviewer 2 asked to see them; a second copy of this arithmetic
+// beside the table is how a supplementary item and its test come to disagree.
+const { rc, excise } = require(path.join(__dirname, '..', 'analysis', 'lib', 'roundtrip.js'));
 
-function digest(top, enz) {
-  const [rec, n1, n2] = ENZ[enz]; const cuts = [];
-  let m, re = new RegExp(rec, 'g');
-  while ((m = re.exec(top))) cuts.push({ top: m.index + rec.length + n1, bot: m.index + rec.length + n2, dir: '+' });
-  re = new RegExp(rc(rec), 'g');
-  while ((m = re.exec(top))) cuts.push({ top: m.index - n2, bot: m.index - n1, dir: '-' });
-  cuts.sort((a, b) => a.top - b.top);
-  if (cuts.length < 2) return null;
-  const out = [];
-  for (let i = 0; i + 1 < cuts.length; i++) {
-    out.push({
-      left : top.slice(cuts[i].top, cuts[i].bot),
-      body : top.slice(cuts[i].bot, cuts[i + 1].top),
-      right: rc(top.slice(cuts[i + 1].top, cuts[i + 1].bot)),
-      dirs : cuts[i].dir + cuts[i + 1].dir,
-    });
-  }
-  return out;
-}
 
 const SPACER = 'GACCAGCTCGGCAAGTTCTA', RT = 'TTCGATGAGCTCAGCTGACC', PBS = 'CTGGCTGCAT';
 const NICK   = 'TTGCAGTCCATGGATCCTAA';
@@ -66,28 +50,16 @@ function roundTrip(v, pe, strategy, cutEnz, label) {
   // Backbones that already carry tevopreQ1 and the terminator take an insert that stops at
   // the PBS, so the product is reconstructed without them for those vectors.
   const vec3p  = q('(VECTORS.find(x=>x.id===' + JSON.stringify(v.id) + ')||{}).supplies_3prime') === true;
-  const isTevo = !vec3p && ['PE2max','ePPE','PPE','ePPE3'].indexOf(pe) >= 0;
   const linker = q('m3_linker') || 'GCAAAAAAA';
-  const spacerFP = (SPACER[0] === 'G' ? '' : 'G') + SPACER;
-  const tailMark = vec3p ? PBS : POLYT;
-  const core = spacerFP + SCAF + RT + PBS + (isTevo ? linker + TEVO : '') + (vec3p ? '' : POLYT);
-  const p1Tail = p1.slice(0, Math.max(0, p1.indexOf(spacerFP)));
-  const p3top  = rc(p3);
-  const k      = p3top.lastIndexOf(tailMark);
-  const product = p1Tail + core + (k >= 0 ? p3top.slice(k + tailMark.length) : '');
+  const r = excise({
+    spacer: SPACER, rt: RT, pbs: PBS, peSystem: pe, vec3p,
+    scaffold: SCAF, polyT: POLYT, tevo: TEVO, linker,
+    p1, p3, enzyme: cutEnz, oh5: v.oh5, oh3: v.oh3,
+  });
+  const p3top = rc(p3);
   if (vec3p && /T{6,}/.test(p3top.slice(0, 40).replace(/^T{4}/, '')))
     { console.log('* FAIL * ' + label + ': insert still carries a polyT terminator the vector supplies'); fail++; return; }
-
-  const frags = digest(product, cutEnz.replace('Esp3I', 'BsmBI'));
-  if (!frags) { console.log('* FAIL * ' + label + ': product has no usable ' + cutEnz + ' pair'); fail++; return; }
-  const ins = frags.find(f => f.body.indexOf(SPACER) >= 0);
-  if (!ins) { console.log('* FAIL * ' + label + ': spacer-bearing fragment not released'); fail++; return; }
-
-  const problems = [];
-  if (ins.left  !== v.oh5) problems.push('left ' + ins.left + ' != overhang_5 ' + v.oh5);
-  if (ins.right !== v.oh3) problems.push('right ' + ins.right + ' != overhang_3 ' + v.oh3);
-  if (ins.dirs !== '+-')   problems.push('sites face ' + ins.dirs + ', must be +- to cut inward');
-  if (problems.length) { console.log('* FAIL * ' + label + ': ' + problems.join('; ')); fail++; }
+  if (!r.ok) { console.log('* FAIL * ' + label + ': ' + r.why); fail++; }
   else { pass++; }
 }
 

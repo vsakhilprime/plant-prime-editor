@@ -12,6 +12,11 @@ the ranking is still visible at a glance.
 """
 import json, os, matplotlib
 matplotlib.use('Agg')
+# A fixed salt makes SVG element ids a deterministic function of the figure's
+# content. Without it matplotlib derives them from a per-process salt, so two
+# runs over identical inputs produce SVGs that differ in every clip-path id and
+# the file reads as modified in git after any verification run.
+matplotlib.rcParams['svg.hashsalt'] = 'build_figure2A_plot.py'
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
@@ -129,5 +134,5 @@ ax.text(2.0, ky - 5.0,
  fontsize=8.6, color='#555', ha='left', va='top', linespacing=1.55)
 
 fig.savefig(os.path.join(HERE, '..', 'data', 'Figure2A_panel.png'), dpi=300, facecolor='white', bbox_inches='tight')
-fig.savefig(os.path.join(HERE, '..', 'data', 'Figure2A_panel.pdf'), facecolor='white', bbox_inches='tight')
+fig.savefig(os.path.join(HERE, '..', 'data', 'Figure2A_panel.pdf'), facecolor='white', bbox_inches='tight', metadata={'CreationDate': None})
 print('written: data/Figure2A_panel.png and .pdf')
